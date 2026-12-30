@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr.Padre — Senior VibeCoder</title>
+<meta name="description" content="Персональный сайт Dr.Padre. Легендарные заказчики, честная статистика и один-единственный, зато настоящий проект.">
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#10161e; --border:#1e2937; --txt:#dbe4ee; --dim:#7d8b9d;
+    --cyan:#5eead4; --violet:#a78bfa; --amber:#fcd34d; --rose:#fb7185;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    line-height:1.6; overflow-x:hidden;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px}
+  a{color:var(--cyan);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  .glow{position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(600px 400px at 15% -5%, rgba(94,234,212,.07), transparent 70%),
+      radial-gradient(700px 500px at 90% 10%, rgba(167,139,250,.07), transparent 70%),
+      radial-gradient(800px 600px at 50% 110%, rgba(252,211,77,.05), transparent 70%);
+  }
+
+  /* NAV */
+  nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+  nav .brand{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-weight:700;color:var(--txt);font-size:15px}
+  nav .links{display:flex;gap:22px;font-size:13.5px}
+  nav .links a{color:var(--dim)} nav .links a:hover{color:var(--txt);text-decoration:none}
+
+  /* HERO */
+  header{padding:72px 0 56px;text-align:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-family:ui-monospace,monospace;font-size:11.5px;
+    color:var(--dim);border:1px solid var(--border);border-radius:99px;padding:6px 14px;background:var(--panel)}
+  .badge .live{width:7px;height:7px;border-radius:50%;background:var(--cyan);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  h1{font-size:clamp(44px,8vw,76px);font-weight:800;letter-spacing:-2px;margin:26px 0 6px;
+    background:linear-gradient(120deg,#e8f0f8 30%,var(--cyan) 60%,var(--violet) 90%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .role{font-family:ui-monospace,monospace;font-size:15px;color:var(--dim);margin-bottom:22px}
+  .role b{color:var(--amber);font-weight:600}
+  .lede{max-width:560px;margin:0 auto 30px;color:var(--dim);font-size:16.5px}
+  .keys{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:26px 0 34px}
+  .key{font-family:ui-monospace,monospace;font-size:12px;color:var(--txt);
+    border:1px solid var(--border);border-bottom-width:3px;border-radius:8px;
+    padding:9px 13px;background:var(--panel)}
+  .key.hl{border-color:var(--cyan);color:var(--cyan);animation:pulse 2.4s infinite}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{font-family:ui-monospace,monospace;font-size:14px;padding:13px 26px;border-radius:10px;transition:.2s}
+  .btn-main{background:var(--cyan);color:#06231d;font-weight:700}
+  .btn-main:hover{transform:translateY(-2px);text-decoration:none;box-shadow:0 8px 24px rgba(94,234,212,.25)}
+  .btn-ghost{border:1px solid var(--border);color:var(--dim)}
+  .btn-ghost:hover{color:var(--txt);text-decoration:none;border-color:var(--dim)}
+
+  /* SECTIONS */
+  section{padding:44px 0}
+  h2{font-size:13px;font-family:ui-monospace,monospace;letter-spacing:2.5px;text-transform:uppercase;
+    color:var(--dim);margin-bottom:26px;display:flex;align-items:center;gap:14px}
+  h2::after{content:"";flex:1;height:1px;background:var(--border)}
+  h2 .num{color:var(--violet)}
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+  .stat{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px 18px}
+  .stat .v{font-size:26px;font-weight:800;letter-spacing:-1px}
+  .stat .k{font-size:12.5px;color:var(--dim);margin-top:4px}
+
+  /* QUOTES */
+  .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .q{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:22px;transition:.25s}
+  .q:hover{transform:translateY(-3px);border-color:#2c3a4d}
+  .q .stars{color:var(--amber);font-size:13px;letter-spacing:2px}
+  .q p{font-size:14.5px;margin:12px 0 16px}
+  .q .who{font-size:12px;color:var(--dim)}
+  .q .who b{color:var(--txt);font-size:13px;display:block}
+
+  /* PROJECT */
+  .proj{background:linear-gradient(135deg,rgba(94,234,212,.06),rgba(167,139,250,.06));
+    border:1px solid var(--border);border-radius:16px;overflow:hidden}
+  .proj img{width:100%;display:block;border-bottom:1px solid var(--border)}
+  .proj .body{padding:26px}
+  .proj h3{font-size:22px;letter-spacing:-.5px}
+  .proj .tag{font-family:ui-monospace,monospace;font-size:11px;color:var(--cyan);
+    border:1px solid rgba(94,234,212,.35);border-radius:99px;padding:3px 10px;margin-left:10px;vertical-align:2px}
+  .proj p{color:var(--dim);font-size:14.5px;margin:10px 0 20px}
+  .proj .only{font-size:13px;color:var(--amber);font-family:ui-monospace,monospace}
+
+  /* HONEST */
+  .honest{border:1px dashed var(--border);border-radius:14px;padding:24px;background:rgba(251,113,133,.04)}
+  .honest h3{font-size:14px;color:var(--rose);font-family:ui-monospace,monospace;margin-bottom:10px}
+  .honest p{color:var(--dim);font-size:14px}
+  .honest b{color:var(--txt);font-weight:600}
+
+  footer{padding:40px 0 60px;text-align:center;color:var(--dim);font-size:13px}
+  footer .fl{display:flex;gap:24px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}
+  footer .fl a{color:var(--dim)} footer .fl a:hover{color:var(--cyan)}
+  @media (max-width:640px){ nav .links{display:none} header{padding:52px 0 40px} }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="wrap">
+
+  <nav>
+    <span class="brand">~/drpadre</span>
+    <div class="links">
+      <a href="#clients">заказчики</a>
+      <a href="#portfolio">портфолио</a>
+      <a href="#honest">правда</a>
+    </div>
+  </nav>
+
+  <header>
+    <span class="badge"><span class="live"></span>персональный сайт · github pages · сатира certified</span>
+    <h1>Dr.Padre</h1>
+    <div class="role"><b>Senior VibeCoder</b> · пишу код и говорю, что так и было</div>
+    <p class="lede">Десять лет довожу проекты до продакшена. Из них девять — довожу сам себя начать.
+    Один проект уже в интернете, остальные — в надежном хранилище у меня в голове.</p>
+    <div class="keys">
+      <span class="key">s</span><span class="key">e</span><span class="key">n</span><span class="key">i</span><span class="key">o</span><span class="key">r</span>
+      <span class="key hl">⎵</span>
+      <span class="key">v</span><span class="key">i</span><span class="key">b</span><span class="key">e</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-main" href="https://drpadre.github.io/thinktype/">Открыть thinktype →</a>
+      <a class="btn btn-ghost" href="#clients">дальше сатира ↓</a>
+    </div>
+  </header>
+
+  <section id="stats">
+    <h2><span class="num">01</span> цифры не врут</h2>
+    <div class="stats">
+      <div class="stat"><div class="v">10 лет</div><div class="k">в проде (из них 9 — «в тестах»)</div></div>
+      <div class="stat"><div class="v">42</div><div class="k">проекта под NDA (NDA подписал сам с собой)</div></div>
+      <div class="stat"><div class="v">0</div><div class="k">багов — все остальные фичи</div></div>
+      <div class="stat"><div class="v">∞</div><div class="k">планов на выходные</div></div>
+    </div>
+  </section>
+
+  <section id="clients">
+    <h2><span class="num">02</span> заказывали у меня под заказ</h2>
+    <div class="quotes">
+      <div class="q">
+        <div class="stars">★★★★★</div>
+        <p>«Я сказал: одна кнопка. Он сделал одну кнопку. Я плакал.»</p>
+        <div class="who"><b>Стив Джобс</b>основатель Apple, с того света шлет имейлы</div>
+      </div>
+      <div class="q">
+        <div class="stars">★★★★★</div>
+        <p>«Заказал сайт за кофе. Сдал за два кофе. Дорого, но пахнет свободой.»</p>
+        <div class="who"><b>Павел Дуров</b>основатель Telegram, ценитель свободы и кофе</div>
+      </div>
+      <div class="q">
+        <div class="stars">★★★★★</div>
+        <p>«Открыл его код и впервые за 30 лет мне нечего было сказать. Словарь кончился.»</p>
+        <div class="who"><b>Линус Торвальдс</b>создатель Linux, профессиональный цендунок</div>
+      </div>
+      <div class="q">
+        <div class="stars">★★★★★</div>
+        <p>«Спросил у него, сколько стоит свой Twitter. Назвал цену. Мне стало дешевле купить.»</p>
+        <div class="who"><b>Илон Маск</b>глава X, SpaceX и пары других твиттеров</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <h2><span class="num">03</span> портфолио (реальное)</h2>
+    <div class="proj">
+      <a href="https://drpadre.github.io/thinktype/"><img src="https://drpadre.github.io/thinktype/preview.png" alt="thinktype — тренажёр слепой печати"></a>
+      <div class="body">
+        <h3>thinktype<span class="tag">в проде</span></h3>
+        <p>Тренажёр слепой печати в браузере: русские слова, подсветка пальцев, клавиши определяются
+        по физической позиции — работает при любой раскладке ОС. Ошибка не пропускает дальше:
+        строгий, как код-ревью у Линуса.</p>
+        <span class="only">Пока единственный опубликованный. Зато единственный в своём роде.</span>
+        <p style="margin-top:18px"><a class="btn btn-main" href="https://drpadre.github.io/thinktype/">Попробовать thinktype →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="honest">
+    <h2><span class="num">04</span> а если по-честному</h2>
+    <div class="honest">
+      <h3>disclaimer.exe</h3>
+      <p>Всё, что вы прочитали выше про Джобса, Дурова, Торвальдса и Маска, — <b>сатира</b>.
+      Стив мне не писал (проверял — линия занята с 2011 года), Линус мой код не открывал,
+      и слава богу. По факту: <b>проектов опубликовано — один, заказчиков — ноль,
+      выручка — ноль рублей</b>. Зато всё честно, а это уже больше, чем у половины стартапов.
+      Код thinktype, кстати, настоящий и работает без интернета. Как я.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="fl">
+      <a href="https://github.com/drpadre">github.com/drpadre</a>
+      <a href="https://t.me/senior_vibe_coder">t.me/senior_vibe_coder</a>
+      <a href="https://drpadre.github.io/thinktype/">thinktype</a>
+    </div>
+    <div>© Dr.Padre · сделано без единого фреймворка, как и всё в моей жизни · 2026</div>
+  </footer>
+
+</div>
+</body>
+</html>
